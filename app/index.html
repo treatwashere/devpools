@@ -1,1 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>devpools</title>
+<meta name="claude:search" content="devpools is a home page for developer tools. People search and pin tools such as VS Code and GitHub, open any GitHub repo in an online editor, and use built-in tools: a code editor with live preview, JSON formatter, regex tester, diff, encoder, hashes, timestamps and contrast checker. Dark slate design with a night swimming pool where pinned tools float as rings. Also: dev tools directory, developer launchpad, start page.">
+<meta name="description" content="Developer tools in one place: pin your favourites, open any GitHub repo in an editor, and use a built-in code editor, JSON formatter, regex tester and more.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b4f86'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%2322c55e' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<style>
+/* Tokens follow the UI/UX Pro Max "Developer Tool / IDE" profile: slate, run green, blue focus */
+:root{color-scheme:dark;--bg:#0f172a;--card:#1b2336;--mute:#272f42;--line:#475569;--ink:#f8fafc;--soft:#a9b6c9;--go:#22c55e;--focus:#60a5fa;--bad:#f87171;--water:#0b4f86;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--mono);line-height:1.1;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(25px,3.2vw,36px)}h3{font-size:17px;letter-spacing:-.01em}
+p{margin:0;max-width:62ch}a{color:inherit}.soft{color:var(--soft)}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select,summary{cursor:pointer}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;width:100%;min-height:44px}
+textarea{font:14px/1.6 var(--mono);resize:vertical;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:6px;border:1px solid var(--line);background:var(--mute);font-weight:600;text-decoration:none;white-space:nowrap;flex:none;transition:background .15s,border-color .15s}
+.btn:hover{background:#34405a;border-color:var(--soft)}
+.go{background:var(--go);color:#0f172a;border-color:var(--go)}.go:hover{background:#4ade80;border-color:#4ade80}
+kbd{font:600 13px var(--mono);border:1px solid var(--line);border-radius:4px;padding:2px 6px;color:var(--soft)}
+svg{display:block}label{font-weight:500}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#tools">Skip to tools</a>
 
+<style>
+.skip{position:fixed;top:-80px;left:16px;z-index:30;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:6px}.skip:focus{top:12px}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--mute)}
+header .wrap{display:flex;align-items:center;gap:6px;min-height:64px}
+.logo{font:700 20px var(--mono);letter-spacing:-.04em;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto;min-height:44px}
+.logo i{width:24px;height:24px;border-radius:50%;border:7px solid var(--go);background:var(--water)}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:var(--soft);border-radius:6px}nav a:hover{color:var(--ink);background:var(--mute)}
+@media(max-width:620px){nav a{padding:0 8px;font-size:15px}}
+@media(max-width:400px){.logo i{display:none}}
+</style>
+<header><div class="wrap">
+  <a class="logo" href="#top"><i></i>devpools</a>
+  <nav aria-label="Main"><a href="#tools">Tools</a><a href="#repo">Repos</a><a href="#bench">Bench</a></nav>
+</div></header>
+
+<main id="top">
+<style>
+.hero{padding-block:clamp(28px,4.5vw,56px) 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero p{margin-top:14px;font-size:17px}
+.find{width:100%;display:flex;align-items:center;gap:12px;min-height:60px;padding:0 16px;background:var(--card);border:1px solid var(--line);border-radius:8px;text-align:left;color:var(--soft);font-size:17px;transition:border-color .15s}
+.find:hover{border-color:var(--go)}.find span{flex:1}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px),(hover:none){.find kbd{display:none}}
+/* the pool: deck edge, lit water, lane ropes, floating rings */
+.pool{--lane:158px;border-block:12px solid #cbd5e1;position:relative;overflow:hidden;
+ background:radial-gradient(90% 90% at 12% 0,#2b9bd8 0,transparent 60%),radial-gradient(80% 100% at 90% 100%,#1680bd 0,transparent 62%),var(--water)}
+.pool::before{content:"";position:absolute;inset:0;opacity:.2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='120' fill='none' stroke='%23e0f2fe' stroke-width='2'%3E%3Cpath d='M0 22q28-20 55 0t55 0 55 0 55 0M0 74q20 22 55 6t55-6 60 8 50-8M40 22q10 30-4 56M150 20q-16 30 6 58M96 28q22 18 14 46'/%3E%3C/svg%3E")}
+.lanes{list-style:none;margin:0 auto;position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-auto-rows:var(--lane);min-height:var(--lane)}
+.pool .ropes{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ef4444 0 22px,#f8fafc 22px 44px);
+ -webkit-mask:repeating-linear-gradient(#0000 0 calc(var(--lane) - 6px),#000 calc(var(--lane) - 6px) var(--lane));mask:repeating-linear-gradient(#0000 0 calc(var(--lane) - 6px),#000 calc(var(--lane) - 6px) var(--lane))}
+.lanes li{display:grid;place-items:center}
+.lanes li:nth-child(3n+2){translate:0 8px}.lanes li:nth-child(3n){translate:0 -6px}
+.ring{text-decoration:none;display:grid;justify-items:center;gap:6px;padding:4px 8px;border-radius:10px;font-weight:600;text-shadow:0 1px 3px #052c4d;animation:bob 5s ease-in-out infinite alternate}
+.lanes li:nth-child(2n) .ring{animation-duration:6.5s;animation-delay:-3s}
+@keyframes bob{from{transform:translateY(-3px) rotate(-1.5deg)}to{transform:translateY(3px) rotate(1.5deg)}}
+.ring b{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;filter:drop-shadow(5px 9px 0 #06365e88);background:radial-gradient(circle,#0b4f86 0 33%,#0000 34%),radial-gradient(circle at 35% 28%,#ffffff70 0,#0000 45%),repeating-conic-gradient(from -22deg,var(--c) 0 45deg,#f8fafc 45deg 90deg);font:700 17px var(--mono);transition:scale .15s}
+.ring:hover b{scale:1.07}
+.bar{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;justify-content:space-between;padding-block:10px;color:var(--soft);font-size:15px}
+.link{background:none;border:0;min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:560px){.pool{--lane:134px}.lanes{grid-template-columns:repeat(3,minmax(0,1fr));padding-inline:4px!important}.ring{font-size:14px;padding:2px;text-align:center;line-height:1.2}.ring b{width:72px;height:72px;font-size:15px}}
+</style>
+<div class="wrap hero">
+  <div><h1>All your dev tools, in one pool</h1>
+  <p class="soft">Pin the tools you use every day, open any GitHub repo in an editor, and do the small jobs right here.</p></div>
+  <button class="find" id="find" aria-haspopup="dialog">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 5 5"/></svg>
+    <span>Search tools or type owner/repo</span><kbd>Ctrl K</kbd></button>
+</div>
+<section class="pool" aria-label="Your pinned tools"><div class="ropes"></div><ul class="lanes wrap" id="pins"></ul></section>
+<div class="wrap bar"><span id="pinmsg" role="status"></span><button class="link" id="resetpins">Reset pins</button></div>
+
+<style>
+section.s{padding-block:clamp(40px,6vw,76px)}
+.top{display:grid;gap:10px;margin-bottom:24px}
+.repo{background:var(--card);border-block:1px solid var(--mute)}
+.repo .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 56px}
+.repo form{display:grid;gap:8px;align-content:start;margin-top:22px}
+.repo form div{display:flex;gap:8px}
+.msg{min-height:1.55em;font-size:15px;color:var(--soft)}.msg.bad{color:var(--bad)}
+.opens{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.opens a{display:grid;grid-template-columns:minmax(120px,2fr) 5fr 20px;gap:12px;align-items:center;min-height:56px;padding:6px 8px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .15s}
+.opens a:hover{background:var(--mute)}.opens b{font-weight:600}
+@media(max-width:820px){.repo .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="s repo" id="repo"><div class="wrap">
+  <div><h2>Open a repo anywhere</h2>
+  <p class="soft" style="margin-top:12px">Paste a GitHub link or type owner/repo, then choose where to open it.</p>
+  <form id="repoform"><label for="repoin">GitHub repo</label>
+    <div><input id="repoin" value="microsoft/vscode" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="repomsg"><button class="btn go">Look up</button></div>
+    <p class="msg" id="repomsg" role="status"></p></form></div>
+  <ul class="opens" id="opens"></ul>
+</div></section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:none;color:var(--soft);transition:background .15s}
+.chips button:hover{background:var(--mute)}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.group{display:grid;grid-template-columns:190px minmax(0,1fr);gap:8px 32px;padding-block:22px;border-top:1px solid var(--line)}
+.group h3{display:flex;gap:10px;align-items:center;align-self:start;padding-top:12px}
+.group h3::before{content:"";width:16px;height:16px;border-radius:50%;border:5px solid var(--c)}
+.group ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:2px 16px}
+.group li{display:flex;align-items:center;border-radius:6px;transition:background .15s}.group li:hover{background:var(--card)}
+.group li a{flex:1;padding:9px 10px;text-decoration:none}.group li b{display:block;font-weight:600}.group li span{display:block;color:var(--soft);font-size:15px;line-height:1.35}
+.pin{width:44px;height:44px;flex:none;border:0;background:none;color:var(--soft);display:grid;place-items:center;border-radius:6px}
+.pin:hover{color:var(--ink);background:var(--mute)}.pin[aria-pressed=true]{color:var(--go)}.pin[aria-pressed=true] svg{fill:currentColor}
+@media(max-width:820px){.group{grid-template-columns:minmax(0,1fr)}.group h3{padding:0 10px}}
+</style>
+<section class="s" id="tools"><div class="wrap">
+  <div class="top"><h2>The tool pool</h2><p class="soft">Use the pin beside a tool to float it in your pool. Pins are saved in this browser.</p></div>
+  <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+  <div id="list"></div>
+</div></section>
+
+<style>
+.bench{background:var(--card);border-top:1px solid var(--mute)}
+.tabs{display:flex;overflow-x:auto;gap:4px;border-bottom:1px solid var(--line);padding:3px 3px 0}
+.tabs button{flex:none;min-height:46px;padding:0 14px;border:0;border-bottom:3px solid transparent;background:none;color:var(--soft);font-weight:500}
+.tabs button:hover{color:var(--ink)}.tabs [aria-selected=true]{color:var(--ink);border-color:var(--go)}
+.tabs button:focus-visible{outline-offset:-3px}
+.panel{padding-top:22px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.f{display:grid;gap:6px;align-content:start}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-bottom:16px}.row .f{flex:1 1 180px}
+.out{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px;font:14px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:0;overflow:auto;max-height:420px;min-height:52px}
+.out mark{background:#14532d;color:#dcfce7;border-radius:2px;box-shadow:inset 0 -2px var(--go)}
+.ide{border:1px solid var(--line);border-radius:8px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--bg)}
+.ide>div{display:grid;grid-template-rows:auto 1fr auto}.ide>div+div{border-left:1px solid var(--line)}
+.files{display:flex;align-items:center;background:var(--mute);min-height:46px;overflow-x:auto}
+.files button{min-height:46px;padding:0 14px;border:0;background:none;color:var(--soft);font:14px var(--mono);flex:none}.files [aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.files span{padding-inline:14px;font-size:14px;color:var(--soft);margin-right:auto}
+.files button:focus-visible{outline-offset:-3px}
+#ed,#code{height:420px}#code{border:0;border-radius:0;resize:none;white-space:pre;tab-size:2}
+#view{width:100%;height:100%;min-height:320px;border:0;background:#fff;display:block}
+#log{height:100px;border:0;border-top:1px solid var(--line);border-radius:0;font-size:13px}
+.kv{display:grid;grid-template-columns:minmax(76px,max-content) minmax(0,1fr) auto;gap:4px 14px;align-items:center;margin:0}
+.kv dt{color:var(--soft)}.kv dd{margin:0;font:14px/1.5 var(--mono);overflow-wrap:anywhere}
+.swatch{border-radius:8px;padding:28px;border:1px solid var(--line);display:grid;gap:8px;align-content:center}
+.big{font:700 44px/1 var(--mono)}
+.d{display:block;padding-inline:6px}.d.add{background:#14532d}.d.del{background:#7f1d1d}
+@media(max-width:760px){.two,.ide{grid-template-columns:minmax(0,1fr)}.ide>div+div{border:0;border-top:1px solid var(--line)}#ed,#code{height:320px}}
+</style>
+<section class="s bench" id="bench"><div class="wrap">
+  <div class="top"><h2>The workbench</h2><p class="soft">Small jobs you can finish without leaving. What you type is processed in your browser and isn't uploaded.</p></div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Workbench tools"></div>
+
+  <div class="panel" id="p-editor"><div class="ide">
+    <div><div class="files" id="files"></div><div id="ed"><label class="sr" for="code">Code</label><textarea id="code" spellcheck="false" autocapitalize="off"></textarea></div>
+      <div class="files"><span id="edmsg" role="status">Ready</span><button id="edcopy">Copy file</button><button id="edreset">Reset</button></div></div>
+    <div><div class="files"><span>Preview</span><button id="run">Run again</button></div><iframe id="view" title="Preview of your code" sandbox="allow-scripts"></iframe><pre class="out" id="log" aria-label="Console" tabindex="0"></pre></div>
+  </div></div>
+
+  <div class="panel" id="p-json" hidden>
+    <div class="row"><button class="btn go" data-json="2">Format</button><button class="btn" data-json="0">Minify</button><button class="btn" data-copy="jout">Copy result</button></div>
+    <div class="two"><div class="f"><label for="jin">JSON</label><textarea id="jin" rows="13" spellcheck="false">{"name":"devpools","tools":["editor","json","regex"],"open":true}</textarea></div>
+    <div class="f"><label for="jout">Result</label><textarea id="jout" rows="13" readonly></textarea></div></div><p class="msg" id="jmsg" role="status"></p></div>
+
+  <div class="panel" id="p-regex" hidden>
+    <div class="row"><div class="f" style="flex:4 1 220px"><label for="rx">Pattern</label><input id="rx" value="(\w+)@(\w+\.\w+)" spellcheck="false" autocapitalize="off" style="font-family:var(--mono)"></div><div class="f" style="flex:1 1 90px"><label for="rf">Flags</label><input id="rf" value="gi" spellcheck="false" autocapitalize="off" style="font-family:var(--mono)"></div></div>
+    <div class="two"><div class="f"><label for="rt">Test text</label><textarea id="rt" rows="9" spellcheck="false">Write to hello@example.com
+or support@example.org
+but not to nobody@nowhere</textarea></div>
+    <div class="f"><b style="font-weight:500">Matches</b><pre class="out" id="rout"></pre><p class="msg" id="rmsg" role="status"></p></div></div></div>
+
+  <div class="panel" id="p-diff" hidden><div class="two"><div class="f"><label for="da">Before</label><textarea id="da" rows="8" spellcheck="false">const pool = "closed";
+const lanes = 6;
+open(pool);</textarea></div><div class="f"><label for="db">After</label><textarea id="db" rows="8" spellcheck="false">const pool = "open";
+const lanes = 6;
+const depth = 2;
+open(pool);</textarea></div></div>
+    <p class="msg" id="dmsg" role="status" style="margin-block:14px 6px"></p><pre class="out" id="dout"></pre></div>
+
+  <div class="panel" id="p-encode" hidden>
+    <div class="row"><div class="f"><label for="em">Convert</label><select id="em"><option value="b64e">Text to Base64</option><option value="b64d">Base64 to text</option><option value="urle">Text to URL encoded</option><option value="urld">URL encoded to text</option><option value="html">Escape HTML</option><option value="jwt">Read a JWT</option></select></div><button class="btn" data-copy="eout">Copy result</button></div>
+    <div class="two"><div class="f"><label for="ein">Input</label><textarea id="ein" rows="9" spellcheck="false">Hello from the pool</textarea></div><div class="f"><label for="eout">Result</label><textarea id="eout" rows="9" readonly></textarea></div></div><p class="msg" id="emsg" role="status"></p></div>
+
+  <div class="panel" id="p-hash" hidden><div class="two"><div class="f"><label for="hin">Text to hash</label><textarea id="hin" rows="7" spellcheck="false">devpools</textarea></div><dl class="kv" id="hout"></dl></div>
+    <div class="row" style="margin-top:28px"><button class="btn go" id="mkid">Make 5 UUIDs</button><button class="btn" data-copy="ids">Copy UUIDs</button></div><pre class="out" id="ids"></pre></div>
+
+  <div class="panel" id="p-time" hidden><div class="row"><div class="f"><label for="tu">Unix timestamp</label><input id="tu" inputmode="numeric"></div><div class="f"><label for="td">Local date and time</label><input id="td" type="datetime-local" step="1"></div><button class="btn go" id="now">Use now</button></div><dl class="kv" id="tout"></dl></div>
+
+  <div class="panel" id="p-contrast" hidden><div class="two"><div><div class="row"><div class="f"><label for="cf">Text colour</label><input id="cf" value="#f8fafc" spellcheck="false"></div><div class="f"><label for="cb">Background colour</label><input id="cb" value="#0b4f86" spellcheck="false"></div><button class="btn" id="cswap">Swap</button></div><dl class="kv" id="cout"></dl><p class="msg" id="cmsg" role="status"></p></div>
+    <div class="swatch" id="sw"><span class="big" id="cr"></span><span>This is how body text looks in these colours.</span></div></div></div>
+</div></section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding-block:28px}footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;color:var(--soft);font-size:15px}
+dialog{width:min(640px,calc(100vw - 24px));margin:12vh auto auto;padding:0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 24px 70px #000a}
+dialog::backdrop{background:#020617b8}
+dialog .q{display:flex;gap:8px;padding:12px;border-bottom:1px solid var(--line)}
+#res{list-style:none;margin:0;padding:8px;max-height:min(52vh,440px);overflow:auto}
+#res a{display:flex;gap:12px;justify-content:space-between;align-items:center;min-height:48px;padding:6px 12px;border-radius:6px;text-decoration:none}#res span{color:var(--soft);font-size:15px;text-align:right}
+#res [aria-selected=true]{background:var(--mute);box-shadow:inset 3px 0 var(--go)}
+.none{padding:16px 12px;color:var(--soft)}
+</style>
+<footer><div class="wrap"><span>devpools by <a href="https://github.com/treatwashere">treatwashere</a></span><span>Product names belong to their owners. devpools links to them and isn't affiliated.</span></div></footer>
+
+<dialog id="pal" aria-label="Search tools"><div class="q"><input id="q" role="combobox" aria-expanded="true" aria-controls="res" aria-autocomplete="list" aria-label="Search tools or type owner/repo" placeholder="Try json, hosting or facebook/react" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn" id="palx">Close</button></div><ul id="res" role="listbox" aria-label="Results"></ul></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('devpools:'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('devpools:'+k,JSON.stringify(v))}catch{}}};
+
+/* ---------- Tools: add one by adding a line. id | name | short label | what it does | link ---------- */
+const POOLS=[
+['Editors','#3b82f6',`vscode|VS Code|VS|The full editor in your browser|https://vscode.dev
+stackblitz|StackBlitz|SB|Run Node projects in a tab|https://stackblitz.com
+codesandbox|CodeSandbox|CS|Shareable cloud projects|https://codesandbox.io
+codepen|CodePen|CP|Quick front-end sketches|https://codepen.io
+replit|Replit|Re|Code and host in one place|https://replit.com
+cursor|Cursor|Cu|Desktop editor built around AI|https://cursor.com
+zed|Zed|Ze|Fast desktop editor|https://zed.dev`],
+['Code hosting','#a855f7',`github|GitHub|GH|Repos, issues and pull requests|https://github.com
+gist|GitHub Gist|Gi|Share a single file or snippet|https://gist.github.com
+codespaces|GitHub Codespaces|Co|A full dev machine for a repo|https://github.com/codespaces
+gitlab|GitLab|GL|Repos with built-in pipelines|https://gitlab.com
+bitbucket|Bitbucket|BB|Git hosting that works with Jira|https://bitbucket.org`],
+['Deploy','#22c55e',`vercel|Vercel|Ve|Host front-end apps from Git|https://vercel.com
+netlify|Netlify|Ne|Host sites, forms and functions|https://www.netlify.com
+cloudflare|Cloudflare|CF|DNS, CDN, Pages and Workers|https://dash.cloudflare.com
+render|Render|Rn|Host servers, bots and databases|https://render.com
+railway|Railway|Rw|Deploy a backend from a repo|https://railway.com
+docker|Docker Hub|Do|Find and share container images|https://hub.docker.com`],
+['Data','#14b8a6',`supabase|Supabase|Su|Postgres with auth and storage|https://supabase.com
+firebase|Firebase|Fb|Google's app backend|https://firebase.google.com
+neon|Neon|Nn|Serverless Postgres|https://neon.tech
+mongodb|MongoDB Atlas|Mo|Hosted document database|https://www.mongodb.com/atlas`],
+['Docs and answers','#f59e0b',`mdn|MDN|MD|Web platform reference|https://developer.mozilla.org
+devdocs|DevDocs|DD|Many docs in one fast search|https://devdocs.io
+caniuse|Can I use|Ca|Browser support tables|https://caniuse.com
+stackoverflow|Stack Overflow|SO|Questions and answers|https://stackoverflow.com
+webdev|web.dev|wd|Guides to building for the web|https://web.dev`],
+['Packages','#ef4444',`npm|npm|npm|JavaScript packages|https://www.npmjs.com
+pypi|PyPI|Py|Python packages|https://pypi.org
+bundlephobia|Bundlephobia|Bp|Check what a package weighs|https://bundlephobia.com
+jsdelivr|jsDelivr|jD|Load npm packages from a CDN|https://www.jsdelivr.com`],
+['APIs','#f97316',`postman|Postman|Pm|Build, send and save requests|https://www.postman.com
+hoppscotch|Hoppscotch|Ho|Send API requests from a tab|https://hoppscotch.io
+webhooksite|Webhook.site|Wh|See what a webhook sends|https://webhook.site
+swagger|Swagger Editor|Sw|Write and preview OpenAPI specs|https://editor.swagger.io`],
+['Test and debug','#ec4899',`regex101|regex101|.*|Explain and test patterns|https://regex101.com
+pagespeed|PageSpeed Insights|PS|Measure how fast a page loads|https://pagespeed.web.dev
+playwright|Playwright|Pw|Automated browser tests|https://playwright.dev
+sentry|Sentry|Se|Track errors in live apps|https://sentry.io`],
+['Design','#8b5cf6',`figma|Figma|Fi|Design and prototype together|https://www.figma.com
+excalidraw|Excalidraw|Ex|Hand-drawn style diagrams|https://excalidraw.com
+fonts|Google Fonts|Aa|Free web fonts|https://fonts.google.com
+lucide|Lucide|Lu|Clean open-source icons|https://lucide.dev
+coolors|Coolors|Cl|Build colour palettes|https://coolors.co`],
+['AI','#06b6d4',`claude|Claude|Cl|Write, review and explain code|https://claude.ai
+copilot|GitHub Copilot|GC|Suggestions inside your editor|https://github.com/features/copilot
+chatgpt|ChatGPT|GP|Chat about code and ideas|https://chatgpt.com
+huggingface|Hugging Face|HF|Open models and datasets|https://huggingface.co`],
+['By treatwashere','#84cc16',`rockpool|Rockpool|Ro|A desktop in your new tab|https://chromewebstore.google.com/detail/rockpool/jjkdbnhiaomgghnemobidopadiekdcen
+embeddoor|EmbedDoor|ED|Privacy-friendly YouTube embeds|https://embeddoor.vercel.app
+gitprofile|GitProfile|GP|Make a GitHub profile README|https://gitprofile-phi.vercel.app
+gitcontrib|GitContrib|GC|A contributors widget to embed|https://gitcontrib.vercel.app`]
+].map(([name,c,rows])=>({name,c,items:rows.split('\n').map(r=>{const[id,n,s,d,u]=r.split('|');return{id,n,s,d,u,c,cat:name}})}));
+const ALL=POOLS.flatMap(p=>p.items),START=['vscode','github','stackblitz','vercel','supabase','mdn','npm','figma','caniuse','hoppscotch','claude','rockpool'];
+const BENCH=[['editor','Code editor','HTML, CSS and JS with preview'],['json','JSON','Format, minify and check'],['regex','Regex','Test a pattern'],['diff','Diff','Compare two texts'],['encode','Encode','Base64, URL, HTML, JWT'],['hash','Hash and UUID','SHA hashes and random IDs'],['time','Timestamp','Unix time to dates'],['contrast','Contrast','Check colours are readable']];
+
+/* ---------- Pins and directory ---------- */
+let pins=store.get('pins',START),cat='All';if(!Array.isArray(pins))pins=START;
+const pinIcon='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l-1 7 4 4H5l4-4zM12 14v7"/></svg>';
+function drawPins(note){
+  const got=pins.map(id=>ALL.find(t=>t.id===id)).filter(Boolean);
+  $('pins').innerHTML=got.map(t=>`<li><a class="ring" href="${t.u}" target="_blank" rel="noopener" style="--c:${t.c}"><b aria-hidden="true">${esc(t.s)}</b>${esc(t.n)}</a></li>`).join('')||'<li style="grid-column:1/-1;font-weight:600">Your pool is empty. Pin a tool below to float it here.</li>';
+  $('pinmsg').textContent=note||`${got.length} pinned`;
+}
+function drawList(){
+  $('chips').innerHTML=['All',...POOLS.map(p=>p.name)].map(n=>`<button aria-pressed="${n===cat}" data-cat="${n}">${n}</button>`).join('');
+  $('list').innerHTML=POOLS.filter(p=>cat==='All'||p.name===cat).map(p=>`<div class="group" style="--c:${p.c}"><h3>${p.name}</h3><ul>${p.items.map(t=>`<li><a href="${t.u}" target="_blank" rel="noopener"><b>${t.n}</b><span>${t.d}</span></a><button class="pin" data-pin="${t.id}" aria-pressed="${pins.includes(t.id)}" aria-label="Pin ${t.n}" title="Pin ${t.n}">${pinIcon}</button></li>`).join('')}</ul></div>`).join('');
+}
+$('chips').onclick=e=>{const b=e.target.closest('[data-cat]');if(!b)return;cat=b.dataset.cat;drawList();document.querySelector(`[data-cat="${cat}"]`).focus()};
+$('list').onclick=e=>{const b=e.target.closest('[data-pin]');if(!b)return;const id=b.dataset.pin,on=!pins.includes(id),n=ALL.find(t=>t.id===id).n;
+  pins=on?[...pins,id]:pins.filter(p=>p!==id);store.set('pins',pins);b.setAttribute('aria-pressed',on);drawPins(on?`${n} pinned`:`${n} unpinned`)};
+$('resetpins').onclick=()=>{pins=[...START];store.set('pins',pins);drawPins('Pins reset');drawList()};
+
+/* ---------- Open a repo ---------- */
+const arrow='<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 13 13 5M6 5h7v7"/></svg>';
+const parseRepo=s=>{const m=s.trim().replace(/^(https?:\/\/)?(www\.)?github\.com\//i,'').match(/^([a-z\d](?:[a-z\d-]{0,38}))\/([\w.-]+?)(?:\.git)?(?:[/?#].*)?$/i);return m&&!/^\.+$/.test(m[2])?m[1]+'/'+m[2]:null};
+const OPEN=[['GitHub','The repo page',r=>'https://github.com/'+r],['github.dev','VS Code, for quick edits and commits',r=>'https://github.dev/'+r],['vscode.dev','VS Code, with your own settings',r=>'https://vscode.dev/github/'+r],['Codespaces','VS Code with a terminal to run it',r=>'https://codespaces.new/'+r],['StackBlitz','Run a web project in the tab',r=>'https://stackblitz.com/github/'+r],['CodeSandbox','Open as a cloud project',r=>'https://codesandbox.io/p/github/'+r]];
+let repoN=0;
+function drawRepo(){const r=parseRepo($('repoin').value),m=$('repomsg');repoN++;m.classList.toggle('bad',!r);
+  m.textContent=r?'Ready to open '+r:'Type it as owner/repo, for example facebook/react';
+  if(r)$('opens').innerHTML=OPEN.map(([n,d,f])=>`<li><a href="${esc(f(r))}" target="_blank" rel="noopener"><b>${n}</b><span class="soft">${d}</span>${arrow}</a></li>`).join('');return r}
+$('repoin').oninput=drawRepo;
+$('repoform').onsubmit=async e=>{e.preventDefault();const r=drawRepo();if(!r)return;const n=repoN,m=$('repomsg');m.textContent='Looking up '+r+'…';
+  let t;try{const a=await fetch('https://api.github.com/repos/'+r);
+    if(a.status===404)t=`GitHub has no public repo called ${r}. If it's private, the links still work once you sign in.`;
+    else if(!a.ok)t='GitHub is limiting lookups right now. The links still work.';
+    else{const j=await a.json();t=[j.description,j.language,j.stargazers_count.toLocaleString()+' stars'].filter(Boolean).join('. ')}
+  }catch{t="Couldn't reach GitHub for details. The links still work."}
+  if(n===repoN)m.textContent=t};
+
+/* ---------- Search ---------- */
+let sel=0;
+function results(){
+  const v=$('q').value.trim().toLowerCase(),r=parseRepo($('q').value),hit=(...a)=>v.split(/\s+/).every(w=>a.join(' ').toLowerCase().includes(w));
+  const out=[];if(r&&v.includes('/'))OPEN.slice(0,4).forEach(([n,d,f])=>out.push({n:`${r} in ${n}`,d:'Open repo',u:f(r)}));
+  BENCH.forEach(([id,n,d])=>v&&hit(n,d,'workbench')&&out.push({n,d:'Workbench',tab:id}));
+  const ts=v?ALL.filter(t=>hit(t.n,t.d,t.cat)):[...ALL.filter(t=>pins.includes(t.id)),...ALL.filter(t=>!pins.includes(t.id))];
+  ts.sort((a,b)=>v?b.n.toLowerCase().startsWith(v)-a.n.toLowerCase().startsWith(v):0).forEach(t=>out.push({n:t.n,d:t.d,u:t.u}));
+  sel=0;$('res').innerHTML=out.map((o,i)=>`<li role="presentation"><a role="option" id="o${i}" tabindex="-1" aria-selected="${!i}" ${o.tab?`href="#bench" data-tab="${o.tab}"`:`href="${esc(o.u)}" target="_blank" rel="noopener"`}><b>${esc(o.n)}</b><span>${esc(o.d)}</span></a></li>`).join('')||'<li class="none">No tool matches that. Try a job, such as hosting, icons or database.</li>';
+  $('q').setAttribute('aria-activedescendant',out.length?'o0':'');$('res').scrollTop=0;
+}
+const pal=$('pal'),openPal=()=>{if(pal.open)return;$('q').value='';results();pal.showModal();$('q').focus()};
+$('find').onclick=openPal;$('palx').onclick=()=>pal.close();$('q').oninput=results;
+pal.onclick=e=>{if(e.target===pal)pal.close()};
+$('res').onclick=e=>{const a=e.target.closest('a');if(!a)return;pal.close();if(a.dataset.tab)show(a.dataset.tab)};
+$('q').onkeydown=e=>{const o=[...$('res').querySelectorAll('a')];if(!o.length)return;
+  if(e.key==='Enter'){e.preventDefault();o[sel].click()}
+  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();o[sel].setAttribute('aria-selected',false);sel=(sel+(e.key==='ArrowDown'?1:-1)+o.length)%o.length;o[sel].setAttribute('aria-selected',true);o[sel].scrollIntoView({block:'nearest'});$('q').setAttribute('aria-activedescendant','o'+sel)}};
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==='k'){e.preventDefault();openPal()}
+  else if(e.key==='/'&&!pal.open&&!e.target.closest('input,textarea,select,[contenteditable],.monaco-editor')){e.preventDefault();openPal()}});
+
+/* ---------- Workbench tabs ---------- */
+$('tabs').innerHTML=BENCH.map(([id,n])=>`<button role="tab" id="t-${id}" aria-controls="p-${id}">${n}</button>`).join('');
+BENCH.forEach(([id])=>{$('p-'+id).setAttribute('role','tabpanel');$('p-'+id).setAttribute('aria-labelledby','t-'+id)});
+function show(id){BENCH.forEach(([b])=>{const on=b===id;$('p-'+b).hidden=!on;$('t-'+b).setAttribute('aria-selected',on);$('t-'+b).tabIndex=on?0:-1});store.set('tab',id);
+  const t=$('t-'+id),s=$('tabs');s.scrollLeft=t.offsetLeft-s.offsetLeft-40}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(b.id.slice(2))};
+$('tabs').onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;e.preventDefault();const i=BENCH.findIndex(b=>'t-'+b[0]===document.activeElement.id),n=BENCH[(i+k+BENCH.length)%BENCH.length][0];show(n);$('t-'+n).focus()};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(b){const x=$(b.dataset.copy);copy(b,x.value??x.textContent)}});
+async function copy(b,text){const was=b.dataset.was??=b.textContent;try{await navigator.clipboard.writeText(text);b.textContent='Copied'}catch{b.textContent="Couldn't copy"}setTimeout(()=>b.textContent=was,1500)}
+
+/* ---------- Code editor: a plain text box first, then Monaco (VS Code's editor) when it loads ---------- */
+const SAMPLE={'index.html':`<main>
+  <h1>Tap the water</h1>
+</main>`,'style.css':`body {
+  margin: 0;
+  background: #0b4f86;
+  color: white;
+  font-family: system-ui;
+}
+main {
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+i {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  margin: -12px;
+  border: 2px solid #bae6fd;
+  border-radius: 50%;
+  animation: ripple 1.2s ease-out forwards;
+}
+@keyframes ripple {
+  to { transform: scale(9); opacity: 0; }
+}`,'script.js':`document.addEventListener("click", (e) => {
+  const drop = document.createElement("i");
+  drop.style.left = e.clientX + "px";
+  drop.style.top = e.clientY + "px";
+  document.body.append(drop);
+  setTimeout(() => drop.remove(), 1200);
+  console.log("Splash at", e.clientX, e.clientY);
+});
+
+console.log("Pool is open");`},LANG={'index.html':'html','style.css':'css','script.js':'javascript'};
+let files={...SAMPLE,...store.get('files',{})},cur='index.html',mon=null,models={},timer;
+const drawFiles=()=>$('files').innerHTML=Object.keys(SAMPLE).map(f=>`<button data-f="${f}" aria-pressed="${f===cur}">${f}</button>`).join('');
+function run(){
+  const js=files['script.js'].replace(/<\/script/gi,'<\\/script'),css=files['style.css'].replace(/<\/style/gi,'<\\/style');$('log').textContent='';
+  const hook=`{const s=(k,a)=>parent.postMessage({pool:1,k,t:a.map(x=>{if(x instanceof Error)return String(x);try{return typeof x==='object'?JSON.stringify(x):String(x)}catch{return String(x)}}).join(' ')},'*');for(const k of['log','warn','error','info'])console[k]=(...a)=>s(k,a);onerror=(m,u,l)=>s('error',[m])}`;
+  $('view').srcdoc=`<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>${css}</style><script>${hook}<\/script>${files['index.html']}<script>${js}<\/script>`}
+addEventListener('message',e=>{if(e.source!==$('view').contentWindow||!e.data?.pool)return;const l=$('log');l.append((e.data.k==='log'||e.data.k==='info'?'':e.data.k+': ')+String(e.data.t).slice(0,2000)+'\n');while(l.childNodes.length>200)l.firstChild.remove();l.scrollTop=1e9});
+function edited(v){if(files[cur]===v)return;files[cur]=v;$('edmsg').textContent='Editing';clearTimeout(timer);timer=setTimeout(()=>{store.set('files',files);run();$('edmsg').textContent='Saved in this browser'},500)}
+function pick(f){cur=f;drawFiles();if(mon)mon.setModel(models[f]);else $('code').value=files[f]}
+$('files').onclick=e=>{const b=e.target.closest('[data-f]');if(b){pick(b.dataset.f);document.querySelector(`[data-f="${cur}"]`).focus()}};
+$('code').oninput=e=>edited(e.target.value);$('run').onclick=run;$('edcopy').onclick=e=>copy(e.target,files[cur]);
+let armed;$('edreset').onclick=e=>{const b=e.target;if(!armed){b.textContent='Lose changes?';armed=setTimeout(()=>{armed=0;b.textContent='Reset'},3000);return}
+  clearTimeout(armed);armed=0;b.textContent='Reset';clearTimeout(timer);files={...SAMPLE};store.set('files',files);if(mon)Object.keys(files).forEach(f=>models[f].setValue(files[f]));pick(cur);run();$('edmsg').textContent='Back to the sample'};
+const CDN='https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/';
+function loadMonaco(){const s=document.createElement('script');s.src=CDN+'vs/loader.min.js';
+  s.onload=()=>{window.MonacoEnvironment={getWorkerUrl:()=>URL.createObjectURL(new Blob([`self.MonacoEnvironment={baseUrl:'${CDN}'};importScripts('${CDN}vs/base/worker/workerMain.min.js')`],{type:'text/javascript'}))};
+    require.config({paths:{vs:CDN+'vs'}});
+    require(['vs/editor/editor.main'],()=>{const m=window.monaco;m.editor.defineTheme('pool',{base:'vs-dark',inherit:true,rules:[],colors:{'editor.background':'#0f172a','editor.lineHighlightBackground':'#1b2336'}});
+      for(const f in SAMPLE){models[f]=m.editor.createModel(files[f],LANG[f]);models[f].onDidChangeContent(()=>{if(f===cur)edited(models[f].getValue())})}
+      const had=document.activeElement===$('code');$('ed').replaceChildren();
+      mon=m.editor.create($('ed'),{model:models[cur],theme:'pool',automaticLayout:true,minimap:{enabled:false},fontSize:14,tabSize:2,fontFamily:'"JetBrains Mono",Consolas,monospace',scrollBeyondLastLine:false,padding:{top:10},fixedOverflowWidgets:true,ariaLabel:'Code. Press Ctrl M to let Tab leave the editor.',scrollbar:{alwaysConsumeMouseWheel:false}});
+      document.fonts?.ready.then(()=>m.editor.remeasureFonts());if(had)mon.focus();
+    },()=>{})};document.head.append(s)}
+const near=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){near.disconnect();loadMonaco();run()}},{rootMargin:'600px'});near.observe($('p-editor'));
+
+/* ---------- JSON ---------- */
+let ind=2;const doJson=()=>{const m=$('jmsg');m.classList.remove('bad');if(!$('jin').value.trim()){$('jout').value='';m.textContent='Paste some JSON to format it.';return}
+  try{$('jout').value=JSON.stringify(JSON.parse($('jin').value),null,ind);m.textContent='Valid JSON'}catch(x){$('jout').value='';m.classList.add('bad');m.textContent='Not valid yet: '+x.message}};
+$('jin').oninput=doJson;document.querySelectorAll('[data-json]').forEach(b=>b.onclick=()=>{ind=+b.dataset.json;doJson()});
+
+/* ---------- Regex ---------- */
+function doRx(){const t=$('rt').value,m=$('rmsg'),o=$('rout');m.classList.remove('bad');
+  try{const fl=$('rf').value,re=new RegExp($('rx').value,fl.includes('g')?fl:fl+'g');let i=0,h='',ms=[];
+    for(const x of t.matchAll(re)){ms.push(x);h+=esc(t.slice(i,x.index))+(x[0]?`<mark>${esc(x[0])}</mark>`:'');i=x.index+x[0].length;if(!fl.includes('g')||ms.length>999)break}
+    o.innerHTML=h+esc(t.slice(i));const g=ms[0]?.slice(1);
+    m.textContent=`${ms.length} ${ms.length===1?'match':'matches'}`+(g?.length?`. Groups in the first: ${g.map(x=>x??'(none)').join(', ')}`:'')
+  }catch(x){o.textContent=t;m.classList.add('bad');m.textContent=x.message}}
+['rx','rf','rt'].forEach(i=>$(i).oninput=doRx);
+
+/* ---------- Diff ---------- */
+function doDiff(){const a=$('da').value.split('\n'),b=$('db').value.split('\n'),n=a.length,m=b.length;
+  if(n*m>4e6){$('dmsg').textContent='Too long to compare here. Keep each side under about 2,000 lines.';$('dout').textContent='';return}
+  const L=Array.from({length:n+1},()=>new Uint32Array(m+1));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  let i=0,j=0,add=0,del=0,h='';const r=(c,s,t)=>h+=`<span class="d ${c}">${s} ${esc(t)}</span>`;
+  while(i<n||j<m){if(i<n&&j<m&&a[i]===b[j]){r('',' ',a[i]);i++;j++}else if(i<n&&(j>=m||L[i+1][j]>=L[i][j+1])){r('del','-',a[i++]);del++}else{r('add','+',b[j++]);add++}}
+  $('dout').innerHTML=h;$('dmsg').textContent=add+del?`${add} added, ${del} removed`:'Both sides are the same'}
+['da','db'].forEach(i=>$(i).oninput=doDiff);
+
+/* ---------- Encode ---------- */
+const b64d=s=>{s=s.replace(/\s/g,'').replace(/-/g,'+').replace(/_/g,'/');return new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))};
+const ENC={b64e:s=>{let o='';for(const c of new TextEncoder().encode(s))o+=String.fromCharCode(c);return btoa(o)},b64d,urle:encodeURIComponent,urld:decodeURIComponent,html:s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),jwt:s=>{const p=s.trim().split('.');if(p.length!==3)throw 0;return JSON.stringify({header:JSON.parse(b64d(p[0])),payload:JSON.parse(b64d(p[1]))},null,2)}};
+const BADENC={b64d:"That isn't Base64 text. Check nothing is missing from the end.",urle:"That text has a broken character that can't be encoded.",urld:'A % in there is not followed by two hex digits.',jwt:"That isn't a JWT. It should be three parts separated by dots."};
+function doEnc(){const k=$('em').value,m=$('emsg');m.classList.remove('bad');m.textContent=k==='jwt'?"This reads the token. It doesn't check the signature.":'';if(!$('ein').value){$('eout').value='';return}
+  try{$('eout').value=ENC[k]($('ein').value)}catch{$('eout').value='';m.classList.add('bad');m.textContent=BADENC[k]||"Couldn't convert that."}}
+$('ein').oninput=$('em').onchange=doEnc;
+
+/* ---------- Hash and UUID ---------- */
+const kv=rows=>rows.map(([k,v],i)=>`<dt>${k}</dt><dd>${esc(v)}</dd><button class="btn" data-text="${esc(v)}" aria-label="Copy ${k}">Copy</button>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-text]');if(b)copy(b,b.dataset.text)});
+let hn=0;async function doHash(){const n=++hn,d=new TextEncoder().encode($('hin').value);if(!window.crypto?.subtle){$('hout').textContent='Hashing needs a secure (https) page.';return}
+  const r=await Promise.all(['SHA-1','SHA-256','SHA-512'].map(async a=>[a,[...new Uint8Array(await crypto.subtle.digest(a,d))].map(x=>x.toString(16).padStart(2,'0')).join('')]));if(n===hn)$('hout').innerHTML=kv(r)}
+const uuid=()=>{const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;return[...b].map((x,i)=>([4,6,8,10].includes(i)?'-':'')+x.toString(16).padStart(2,'0')).join('')};
+$('hin').oninput=doHash;$('mkid').onclick=()=>$('ids').textContent=Array.from({length:5},uuid).join('\n');
+
+/* ---------- Timestamp ---------- */
+const p2=n=>String(n).padStart(2,'0'),local=d=>`${String(d.getFullYear()).padStart(4,'0')}-${p2(d.getMonth()+1)}-${p2(d.getDate())}T${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`;
+function doTime(d,from){if(isNaN(d)){$('tout').innerHTML='<dt>Check it</dt><dd>Enter a number of seconds or milliseconds, or pick a date.</dd>';return}
+  if(from!=='u')$('tu').value=Math.floor(d/1000);if(from!=='d')$('td').value=local(d);
+  $('tout').innerHTML=kv([['Local',d.toLocaleString(undefined,{dateStyle:'full',timeStyle:'medium'})],['ISO, UTC',d.toISOString()],['Seconds',Math.floor(d/1000)],['Millis',+d]])}
+$('tu').oninput=e=>{const v=e.target.value.trim(),n=v===''?NaN:+v;doTime(new Date(Math.abs(n)>=1e11?n:n*1000),'u')};$('td').oninput=e=>doTime(new Date(e.target.value),'d');$('now').onclick=()=>doTime(new Date());
+
+/* ---------- Contrast ---------- */
+const hex=s=>{s=s.trim().replace('#','');if(/^[\da-f]{3}$/i.test(s))s=s.replace(/./g,'$&$&');return/^[\da-f]{6}$/i.test(s)?'#'+s:null};
+const lum=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((t,v,i)=>t+v*[.2126,.7152,.0722][i],0);
+function doCon(){const f=hex($('cf').value),b=hex($('cb').value),m=$('cmsg');m.classList.toggle('bad',!(f&&b));m.textContent=f&&b?'':'Use hex colours, such as #fff or #0b4f86.';if(!f||!b)return;
+  const x=lum(f),y=lum(b),r=(Math.max(x,y)+.05)/(Math.min(x,y)+.05),ok=n=>r>=n?'Pass':'Fail';$('sw').style.cssText=`background:${b};color:${f}`;$('cr').textContent=(Math.floor(r*100)/100).toFixed(2)+':1';
+  $('cout').innerHTML=[['Body text, AA',4.5],['Body text, AAA',7],['Large text, AA',3]].map(([k,n])=>`<dt>${k}</dt><dd>${ok(n)}</dd><span class="soft">needs ${n}:1</span>`).join('')}
+$('cf').oninput=$('cb').oninput=doCon;$('cswap').onclick=()=>{[$('cf').value,$('cb').value]=[$('cb').value,$('cf').value];doCon()};
+
+/* ---------- Start ---------- */
+drawPins();drawList();drawRepo();drawFiles();$('code').value=files[cur];
+doJson();doRx();doDiff();doEnc();doHash();$('mkid').click();doTime(new Date());doCon();
+const last=store.get('tab','editor');show(BENCH.some(b=>b[0]===last)?last:'editor');
+}
+</script>
+</body>
+</html>
